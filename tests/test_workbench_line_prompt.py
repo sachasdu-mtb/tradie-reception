@@ -51,15 +51,17 @@ def run():
         check(f"[{channel}] no founding/discount offers",
               not any(w in p.lower() for w in
                       ("founding", "half price", "limited spots", "pilot rate", "discount ")))
-        check(f"[{channel}] avoids the banned word",
-              "honest" not in p.lower())
+        # The shared instruction names these words to prohibit them.
+        # Checking their absence from the instruction itself was a false failure.
+        check(f"[{channel}] retains the banned-word rule",
+              "use the word 'honest' or 'honestly' in any reply" in p)
         check(f"[{channel}] keeps conversation open", "open question" in p)
         check(f"[{channel}] no tradie-callback handoff", "call you back within" not in p)
         check(f"[{channel}] routes to Sacha", "Sacha" in p)
 
     v = main._build_system_prompt(WB, "voice")
     check("[voice] spoken prices only", "a hundred and fifty" in v)
-    check("[voice] no verbal detail capture", "transcription mangles" in v)
+    check("[voice] verbal details confirmed", "confirm what you heard" in v)
     s = main._build_system_prompt(WB, "sms")
     check("[sms] length cap present", "320" in s)
     check("[sms] demo line offered", "485 067 607" in s)
