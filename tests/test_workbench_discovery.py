@@ -157,7 +157,8 @@ class DiscoveryTests(unittest.TestCase):
 
     def test_owner_brief_uses_structured_fields_and_keeps_transcript(self):
         response = SimpleNamespace(content=[
-            SimpleNamespace(type="text", text=json.dumps(BRIEF))])
+            SimpleNamespace(type="tool_use", name="record_discovery_brief",
+                            input=BRIEF)])
         fake = SimpleNamespace()
         fake.messages = SimpleNamespace(create=lambda **kwargs: response)
         fake.with_options = lambda **kwargs: fake
